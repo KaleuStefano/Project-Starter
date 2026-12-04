@@ -133,7 +133,7 @@ def test_settings_dialog_builds_and_saves_a_scheme(env):
     dialog = settings_dialog.SettingsDialog(root, controller, start_tab="Naming", on_close=closed)
     assert dialog.template_list.rows[0].startswith("Motion / Video")
     assert "[default]" in dialog.template_list.rows[0]
-    assert dialog.s_example.get().startswith("Example:  26-05-My Project")
+    assert dialog.s_example.get().startswith(f"Example:  {dt.datetime.now().year % 100:02d}-05-My Project")
 
     dialog.s_label.set("Compact")
     dialog.s_pattern.set("{YY}{MM}{sep}{name}")
@@ -141,7 +141,8 @@ def test_settings_dialog_builds_and_saves_a_scheme(env):
     dialog._save_scheme_as_new()
     saved = controller.library.get_scheme("compact")
     assert saved.pattern == "{YY}{MM}{sep}{name}" and saved.case == "kebab"
-    assert dialog.s_example.get().startswith("Example:  2611-my-project")
+    today = dt.datetime.now()
+    assert dialog.s_example.get().startswith(f"Example:  {today.year % 100:02d}{today.month:02d}-my-project")
 
     dialog.s_pattern.set("{oops}")
     assert dialog.s_example.get().startswith("⚠")
