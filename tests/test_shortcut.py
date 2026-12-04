@@ -1,3 +1,4 @@
+import os
 import subprocess
 from pathlib import Path
 
@@ -47,5 +48,7 @@ def test_mac_command_file_from_source(tmp_path, monkeypatch):
     monkeypatch.setattr(shortcut.sys, "platform", "darwin")
     monkeypatch.setattr(shortcut, "desktop_dir", lambda: tmp_path)
     path = shortcut.create_desktop_shortcut()
-    assert path.suffix == ".command" and path.stat().st_mode & 0o111
+    assert path.suffix == ".command"
+    if os.name != "nt":  # Windows has no executable permission bit
+        assert path.stat().st_mode & 0o111
     assert "run.py" in path.read_text()

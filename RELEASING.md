@@ -20,9 +20,9 @@ Builds are made by GitHub Actions (`.github/workflows/build.yml`) on a Windows a
 
 These always point at the newest release, so the website never needs updating:
 
-- Windows: `https://github.com/KaleuStefano/kal-motion/releases/latest/download/ProjectStarter-windows.exe`
-- macOS:   `https://github.com/KaleuStefano/kal-motion/releases/latest/download/ProjectStarter-macos.zip`
-- Release page: `https://github.com/KaleuStefano/kal-motion/releases/latest`
+- Windows: `https://github.com/KaleuStefano/Project-Starter/releases/latest/download/ProjectStarter-windows.exe`
+- macOS:   `https://github.com/KaleuStefano/Project-Starter/releases/latest/download/ProjectStarter-macos.zip`
+- Release page: `https://github.com/KaleuStefano/Project-Starter/releases/latest`
 
 ## What to tell users (first-run warnings)
 
